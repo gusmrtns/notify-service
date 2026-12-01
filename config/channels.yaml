@@ -1,0 +1,60 @@
+channels:
+  email:
+    enabled: true
+    provider: smtp
+    smtp:
+      host: localhost
+      port: 1025
+      sender: no-reply@notify.local
+    retry:
+      max_attempts: 3
+      base_delay_ms: 200
+      max_delay_ms: 3000
+      jitter: true
+    breaker:
+      failure_threshold: 5
+      recovery_timeout_s: 30
+      half_open_max_calls: 2
+
+  webhook:
+    enabled: true
+    timeout_s: 5
+    retry:
+      max_attempts: 3
+      base_delay_ms: 300
+      max_delay_ms: 3000
+      jitter: true
+    breaker:
+      failure_threshold: 5
+      recovery_timeout_s: 20
+      half_open_max_calls: 2
+
+  sms:
+    enabled: true
+    provider: fake
+    fake:
+      failure_rate: 0.0
+    retry:
+      max_attempts: 2
+      base_delay_ms: 100
+      max_delay_ms: 1000
+      jitter: true
+    breaker:
+      failure_threshold: 3
+      recovery_timeout_s: 15
+      half_open_max_calls: 2
+
+  push:
+    enabled: true
+    provider: fake
+    fake:
+      failure_rate: 0.0
+    retry:
+      max_attempts: 2
+      base_delay_ms: 100
+      max_delay_ms: 1000
+      jitter: true
+    breaker:
+      failure_threshold: 3
+      recovery_timeout_s: 15
+      half_open_max_calls: 2
